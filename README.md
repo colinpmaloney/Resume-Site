@@ -13,12 +13,12 @@ npm run dev
 
 | To change | Edit |
 |---|---|
-| Links, including the two that aren't live yet | `data/site.ts` |
+| Links | `data/site.ts` |
 | Project write-ups and numbers | `app/page.tsx` |
 | Colours and layout | `app/globals.css` |
 | The sample text conversation | `components/TextThread.tsx` |
 
-When the Telco Churn visualization is live, set `churnVisualization` in `data/site.ts`. The "building next" line turns into a button. `ragExplorer` works the same way.
+When the Telco Churn visualization is live, set `churnVisualization` in `data/site.ts`. The "building next" line turns into a button.
 
 ## Refresh the RAG data
 

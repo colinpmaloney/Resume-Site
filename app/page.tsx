@@ -56,8 +56,8 @@ export default function Page() {
             </dl>
             <p className="note">Results use Amazon Nova Micro. An AI assistant graded the answers, and I haven’t checked the grades by hand yet.</p>
             <p className="actions">
-              {links.ragExplorer && <a className="button" href={links.ragExplorer}>Open the explorer</a>}
-              <a className={links.ragExplorer ? undefined : "button"} href={links.ragCode}>Read the code and write-up</a>
+              <a className="button" href={links.ragApp}>Open the live app</a>
+              <a href={links.ragCode}>Read the code and write-up</a>
             </p>
             <p className="built">Python, sentence embeddings, BM25, a cross-encoder reranker, AWS Bedrock</p>
           </div>
