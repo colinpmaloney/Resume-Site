@@ -6,7 +6,7 @@ import { links, site } from "@/data/site";
 
 // From web/data/results.json in the Telco-Customer-Churn repo, so they match its live site.
 const CHURNED = 199;
-const CAUGHT = { xgboost: 149, network: 139 };
+const CAUGHT = { xgboost: 145, network: 126 };
 
 const F1 = [
   ["XGBoost", 0.658],
@@ -98,7 +98,7 @@ export default function Page() {
               Which phone customers are about to leave? I compared three models on about 7,000 customer records: logistic regression written by hand in NumPy, a neural network and XGBoost.
             </p>
             <p>
-              XGBoost scored best, and trained in 0.16 seconds against 3.55 for the neural network. More complex didn’t mean better. The live site runs the trained model in your browser, so you can change a customer’s details and watch the prediction move.
+              XGBoost scored best, and trained in 0.10 seconds against 5.67 for the neural network. More complex didn’t mean better. The live site runs the trained model in your browser, so you can change a customer’s details and watch the prediction move.
             </p>
             <div className="bars" role="img" aria-label={`F1 scores: ${F1.map(([n, v]) => `${n} ${v}`).join(", ")}`}>
               <p>F1 score, where 1 is perfect</p>
@@ -118,7 +118,7 @@ export default function Page() {
           </div>
           <figure className="leavers">
             <figcaption>
-              <b>{CAUGHT.xgboost} of {CHURNED}</b> customers who left were flagged by XGBoost. The neural network flagged {CAUGHT.network}. XGBoost also raised a false alarm on 105 of the 504 who stayed.
+              <b>{CAUGHT.xgboost} of {CHURNED}</b> customers who left were flagged by XGBoost. The neural network flagged {CAUGHT.network}. XGBoost also raised a false alarm on 97 of the 504 who stayed.
             </figcaption>
             <div className="people" aria-hidden>
               {Array.from({ length: CHURNED }, (_, i) => (
