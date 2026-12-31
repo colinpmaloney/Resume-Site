@@ -148,7 +148,7 @@ export default function Page() {
             <li>
               <h3>ReceptaDesk</h3>
               <p className="role">Founder and Software Engineer <span>May to Aug 2026</span></p>
-              <p>I built and deployed the <a href="#receptadesk">AI receptionist</a> on my own. If a model goes down, it tries up to seven US regions, then opens a case for staff so the text isn’t dropped. My safety tests caught it offering to book a patient with chest pain. I fixed that, and it then passed all 56 checks.</p>
+              <p>My startup. I built and deployed its <a href="#receptadesk">AI receptionist</a> on my own. If a model goes down, it tries up to seven US regions, then opens a case for staff so the text isn’t dropped. My safety tests caught it offering to book a made-up patient with chest pain. I fixed that, and it then passed all 56 checks.</p>
             </li>
             <li>
               <h3>Scratch Odds</h3>
