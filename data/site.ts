@@ -2,7 +2,7 @@
 export const site = {
   name: "Colin Maloney",
   description:
-    "Colin Maloney builds AI tools and data systems: a RAG pipeline from scratch, an AI text receptionist and a customer churn model.",
+    "Colin Maloney is an AI engineer who builds LLM apps and the data systems behind them: a RAG pipeline from scratch, an AI text receptionist and a customer churn model.",
   github: "https://github.com/colinpmaloney",
   linkedin: "https://www.linkedin.com/in/colinpmaloney",
 };

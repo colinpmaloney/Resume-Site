@@ -26,7 +26,7 @@ export default function Image() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", position: "absolute", left: 60, top: 140, width: 866, height: 150, background: "#c4125f", color: "#fff", fontSize: 118 }}>
         {site.name}
       </div>
-      <div style={{ display: "flex", position: "absolute", left: 60, top: 330, fontSize: 34 }}>AI tools and data systems</div>
+      <div style={{ display: "flex", position: "absolute", left: 60, top: 330, fontSize: 34 }}>AI engineer</div>
     </div>,
     size,
   );
