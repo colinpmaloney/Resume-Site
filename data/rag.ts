@@ -20,9 +20,6 @@ export type Question = {
   passages: Passage[];
 };
 
-export const points = raw.points as [number, number, number][];
-export const places: { name: string; x: number; y: number }[] = raw.places;
-export const articles: string[] = raw.articles;
 export const questions: Question[] = raw.questions;
 
 /** How many passages the model gets to read. */

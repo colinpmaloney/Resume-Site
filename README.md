@@ -16,13 +16,14 @@ npm run dev
 | Links, including the two that aren't live yet | `data/site.ts` |
 | Project write-ups and numbers | `app/page.tsx` |
 | Colours and layout | `app/globals.css` |
+| The plane and banner | `components/BannerPlane.tsx` |
 | The sample text conversation | `components/TextThread.tsx` |
 
 When the Telco Churn visualization is live, set `churnVisualization` in `data/site.ts`. The "building next" line turns into a button. `ragExplorer` works the same way.
 
 ## Refresh the RAG data
 
-The passage map and reranking chart use real results from the [RAG repo](https://github.com/colinpmaloney/RAG), copied into `data/rag.json`. With that repo checked out next to this one:
+The reranking chart uses real results from the [RAG repo](https://github.com/colinpmaloney/RAG), copied into `data/rag.json`. With that repo checked out next to this one:
 
 ```bash
 node scripts/export-rag.mjs ../RAG
