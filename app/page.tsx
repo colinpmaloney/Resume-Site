@@ -22,6 +22,7 @@ export default function Page() {
           <a href="#rag">RAG</a>
           <a href="#receptadesk">ReceptaDesk</a>
           <a href="#churn">Telco Churn</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
         </nav>
         <BannerPlane name={site.name} />
@@ -127,6 +128,34 @@ export default function Page() {
             </div>
             <p className="key"><span><i className="caught" /> Flagged</span><span><i /> Missed</span></p>
           </figure>
+        </section>
+
+        <section id="experience" className="band experience">
+          <div className="copy">
+            <h2>Experience</h2>
+            <h3>Certifications</h3>
+            <ul>
+              <li>Anthropic Certified Claude Developer (Foundations)</li>
+              <li>Anthropic Certified Claude Associate (Foundations)</li>
+            </ul>
+          </div>
+          <ol className="jobs">
+            <li>
+              <h3>Deloitte</h3>
+              <p className="role">Solution Analyst, Software Engineering <span>Sep 2026 to now</span></p>
+              <p>I build Power Apps dashboards that show leadership how projects are doing in one place, and the Power Automate flows that bring the data together.</p>
+            </li>
+            <li>
+              <h3>ReceptaDesk</h3>
+              <p className="role">Founder and Software Engineer <span>May to Aug 2026</span></p>
+              <p>I built and deployed the <a href="#receptadesk">AI receptionist</a> on my own. If a model goes down, it tries up to seven US regions, then opens a case for staff so the text isn’t dropped. My safety tests caught it offering to book a patient with chest pain. I fixed that, and it then passed all 56 checks.</p>
+            </li>
+            <li>
+              <h3>Scratch Odds</h3>
+              <p className="role">Software Engineer Intern <span>Jan to Apr 2026</span></p>
+              <p>I used Claude to read lottery tickets and prize tables from images and PDFs. A cheaper model went first and handled about 90% of them. Anything that failed a check, such as percentages that didn’t add up to 100, went to a stronger one.</p>
+            </li>
+          </ol>
         </section>
       </main>
 
