@@ -18,8 +18,6 @@ npm run dev
 | Colours and layout | `app/globals.css` |
 | The sample text conversation | `components/TextThread.tsx` |
 
-When the Telco Churn visualization is live, set `churnVisualization` in `data/site.ts`. The "building next" line turns into a button.
-
 ## Refresh the RAG data
 
 The passage map and reranking chart use real results from the [RAG repo](https://github.com/colinpmaloney/RAG), copied into `data/rag.json`. With that repo checked out next to this one:
