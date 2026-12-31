@@ -3,20 +3,19 @@
 import { useState } from "react";
 import { questions, SENT } from "@/data/rag";
 
-const shown = questions.filter((q) => q.passages.some((p) => p.evidence));
 const ROWS = 20;
 const mid = (rank: number) => ((rank - 0.5) / ROWS) * 100;
 
 export default function Rerank() {
   const [index, setIndex] = useState(0);
-  const { question, passages } = shown[index];
+  const { question, passages } = questions[index];
   const answer = passages.find((p) => p.evidence)!;
   const reached = answer.after <= SENT;
 
   return (
     <figure className="rerank">
       <div className="chips" role="group" aria-label="Questions">
-        {shown.map((q, i) => (
+        {questions.map((q, i) => (
           <button key={q.id} aria-pressed={i === index} onClick={() => setIndex(i)}>
             {q.question}
           </button>

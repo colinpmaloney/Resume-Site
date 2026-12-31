@@ -1,4 +1,5 @@
-import PassageMap from "@/components/PassageMap";
+import BannerPlane from "@/components/BannerPlane";
+import { CellTower, Clinic, Hills, Library } from "@/components/Landscape";
 import Rerank from "@/components/Rerank";
 import TextThread from "@/components/TextThread";
 import { links, site } from "@/data/site";
@@ -23,19 +24,23 @@ export default function Page() {
           <a href="#churn">Telco Churn</a>
           <a href="#about">About</a>
         </nav>
-        <div className="hero-grid">
-          <div className="intro">
-            <h1>Colin Maloney</h1>
-            <p>
-              I build AI tools and data systems, then test them hard enough to know where they break. Here are three of them.
-            </p>
-            <p className="actions">
-              <a className="button" href="#rag">See the projects</a>
-              <a href={site.github}>GitHub</a>
-              <a href={site.linkedin}>LinkedIn</a>
-            </p>
-          </div>
-          <PassageMap />
+        <BannerPlane name={site.name} />
+        <div className="intro">
+          <p>
+            I’m an AI engineer who builds LLM apps and the data systems behind them, then tests them until I know where they break.
+          </p>
+          <p className="actions">
+            <a className="button" href={site.github}>GitHub</a>
+            <a href={site.linkedin}>LinkedIn</a>
+          </p>
+        </div>
+        <div className="ground">
+          <Hills />
+          <ul>
+            <li><a href="#rag"><Library /><b>RAG</b><span>Answers from a small library</span></a></li>
+            <li><a href="#receptadesk"><Clinic /><b>ReceptaDesk</b><span>Texts back missed calls</span></a></li>
+            <li><a href="#churn"><CellTower /><b>Telco Churn</b><span>Predicts who will leave</span></a></li>
+          </ul>
         </div>
       </header>
 
@@ -129,9 +134,11 @@ export default function Page() {
         <h2>About me</h2>
         <div>
           <p>
-            I graduated in computer science from Florida State in May 2026, and I like data engineering and backend work most: taking something messy and making it useful.
+            I graduated in computer science from Florida State in May 2026. I’ve built a RAG system that shows how it finds its answers and an AI receptionist for clinics. I like working on the whole path, from messy data to an answer people can trust.
           </p>
-          <p>Away from the keyboard I fly as a private pilot, produce music, climb and ski.</p>
+          <p>
+            Away from the keyboard I produce music, climb and ski. I also earned my private pilot license in 2022, which explains the plane.
+          </p>
           <p className="actions">
             <a className="button" href={site.linkedin}>Message me on LinkedIn</a>
             <a href={site.github}>More projects on GitHub</a>

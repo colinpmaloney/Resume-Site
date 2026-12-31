@@ -55,40 +55,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
 /* Hero */
-.hero { background: var(--sky); padding: 0 var(--gutter) clamp(36px, 4vw, 56px); }
-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-block: 14px; }
+.hero { position: relative; overflow: hidden; background: linear-gradient(#8ccbee, #d9f0fa 75%); }
+nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 14px var(--gutter); }
 nav a { padding-block: 10px; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
-}
-.intro { display: grid; gap: 24px; }
-.intro > p:not(.actions) { font-size: 1.15rem; max-width: 34ch; }
-.map { display: grid; gap: 18px; }
-.map-field { position: relative; height: clamp(300px, 50vh, 480px); margin: 14px 10px; }
-.map-field svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dot { stroke: var(--ink); stroke-opacity: 0.4; stroke-width: 6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.dot.lit { stroke: var(--pink); stroke-opacity: 1; stroke-width: 17px; animation: land 0.4s ease-out; }
-@keyframes land { from { stroke-width: 44px; stroke-opacity: 0; } }
-.place {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  padding: 0 5px;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  white-space: nowrap;
-  background: var(--sky);
-  border-radius: 4px;
-}
-.place.read { transform: translate(14px, -130%); background: var(--pink); color: #fff; font-weight: 700; padding: 2px 8px; }
-.place.read.to-left { transform: translate(calc(-100% - 14px), -130%); }
-.place.read.below { transform: translate(14px, 40%); }
-.place.read.to-left.below { transform: translate(calc(-100% - 14px), 40%); }
-.map figcaption { display: grid; gap: 14px; }
-.reply { min-height: 4.8em; }
+.banner { position: relative; z-index: 1; max-width: 1320px; margin-inline: auto; padding-inline: 12px; font-size: 1rem; }
+.banner svg { display: block; width: 100%; overflow: visible; }
+.rope { fill: none; stroke: var(--ink); stroke-width: 2px; }
+.cloth { fill: var(--pink); }
+.banner-text { font-size: 116px; font-weight: 700; letter-spacing: -0.03em; fill: #fff; }
+.intro { position: relative; z-index: 1; display: grid; gap: 14px; padding: 8px var(--gutter) 0; }
+.intro > p:not(.actions) { font-size: 1.15rem; max-width: 46ch; }
+.ground { position: relative; margin-top: -70px; padding: 90px var(--gutter) 22px; }
+.hills { overflow: visible; position: absolute; right: 0; bottom: 0; width: 100%; height: calc(100% + 110px); }
+.ground ul { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1040px; margin: 0 auto; padding: 0; list-style: none; }
+.ground a { display: grid; justify-items: center; text-align: center; text-decoration: none; line-height: 1.35; }
+.ground a svg { width: min(100%, 200px); overflow: visible; margin-bottom: 12px; transition: transform 0.2s ease-out; transform-origin: bottom; }
+.ground a:hover svg { transform: scale(1.06); }
+.ground a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.ground b { font-size: 1.15rem; }
+.ground span { font-size: 0.875rem; }
 
 /* Project bands */
 .band {
@@ -188,20 +174,34 @@ nav a:hover { text-decoration: underline; }
 .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; background: var(--sky); }
 .about > div { display: grid; gap: 18px; max-width: 62ch; font-size: 1.1rem; }
 
+@media (min-width: 901px) {
+  /* Sizes follow the window's height, so the project names stay on the first screen. */
+  .hero { display: flex; flex-direction: column; min-height: min(100svh, 960px); }
+  .banner { width: 100%; max-width: min(1320px, 146svh); margin-block: -2.5svh -1svh; }
+  .ground a svg { width: min(100%, 200px, 22svh); }
+  .ground { margin-top: auto; padding-top: clamp(6px, 35svh - 225px, 90px); }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .intro > p:not(.actions) { max-width: 64ch; }
+  .ground { padding-bottom: 12px; }
+}
 @media (max-width: 900px) {
-  .hero-grid, .rag, .recepta, .churn, .about { grid-template-columns: minmax(0, 1fr); }
+  .ground { margin-top: 0; padding-top: clamp(24px, 12svh, 130px); }
+  .hills { height: calc(100% - 10px); }
+  .rag, .recepta, .churn, .about { grid-template-columns: minmax(0, 1fr); }
   .recepta .copy { order: -1; }
   .phone { width: 100%; max-width: 420px; justify-self: center; }
   .about { gap: 24px; }
 }
 @media (max-width: 600px) {
   nav { gap: 0 20px; }
-  .map-field { height: 330px; }
-  .place { font-size: 0.75rem; }
+  .intro { padding-top: 20px; }
+  .ground b { font-size: 0.9375rem; }
+  .ground span { display: none; }
   .bars div { grid-template-columns: minmax(0, 1fr) 2.5em; gap: 2px 12px; }
   .bars div span:first-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
