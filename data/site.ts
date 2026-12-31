@@ -9,11 +9,9 @@ export const site = {
 
 export const links = {
   ragCode: "https://github.com/colinpmaloney/RAG",
-  /** Set this once the RAG repo's `web/` folder is deployed, and a button appears. */
-  ragExplorer: null as string | null,
+  ragApp: "https://rag-visualization-gules.vercel.app/",
   receptaDemo: "https://recepta-desk-website.vercel.app/chat",
   receptaDashboard: "https://recepta-desk-website.vercel.app/demo/dashboard",
   churnCode: "https://github.com/colinpmaloney/Telco-Customer-Churn",
-  /** Set this when the visualization is live: the "in progress" note becomes a button. */
-  churnVisualization: null as string | null,
+  churnApp: "https://telco-customer-churn-kappa.vercel.app/",
 };

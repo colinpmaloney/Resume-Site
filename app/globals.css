@@ -175,7 +175,6 @@ nav a:hover { text-decoration: underline; }
 .bars b { display: block; height: 100%; background: var(--ink); }
 .bars div:first-of-type b { background: var(--pink); }
 .bars div span:last-child { font-weight: 700; }
-.soon { font-weight: 700; }
 .leavers { display: grid; gap: 22px; }
 .leavers figcaption { max-width: 34em; }
 .leavers figcaption b { display: block; font-size: clamp(2.3rem, 4.4vw, 3.8rem); line-height: 1.15; letter-spacing: -0.045em; }
